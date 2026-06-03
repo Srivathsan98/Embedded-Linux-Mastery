@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Embedded Linux Mastery — Roadmap & Question Bank</title>
+<style>
+:root{--bg:#0a0c10;--bg2:#111418;--bg3:#181d24;--bg4:#1e2530;--border:#252e3d;--border2:#2e3d52;--text:#dde4f0;--muted:#7a8aaa;--dim:#3d4d66;--green:#4ade80;--blue:#60a5fa;--amber:#fbbf24;--red:#f87171;--purple:#a78bfa;--cyan:#22d3ee;--mono:'JetBrains Mono',monospace;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14px;line-height:1.6}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* HERO */
+.hero{background:var(--bg2);border-bottom:1px solid var(--border);padding:32px 24px 24px;text-align:center}
+.hero-tag{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--cyan);text-transform:uppercase;margin-bottom:10px}
+.hero h1{font-family:var(--mono);font-size:28px;font-weight:700;color:var(--text);margin-bottom:6px}
+.hero-sub{color:var(--muted);font-size:13px;margin-bottom:24px}
+.hero-stats{display:flex;justify-content:center;gap:32px;flex-wrap:wrap;margin-bottom:20px}
+.stat{text-align:center}
+.stat-val{font-family:var(--mono);font-size:28px;font-weight:700;color:var(--cyan)}
+.stat-label{font-size:11px;color:var(--muted);letter-spacing:.05em}
+.overall-bar{max-width:480px;margin:0 auto 8px;height:8px;background:var(--bg4);border-radius:4px;overflow:hidden;border:1px solid var(--border)}
+.overall-fill{height:100%;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:4px;transition:width .5s}
+.overall-label{font-family:var(--mono);font-size:12px;color:var(--muted)}
+
+/* GITHUB NOTICE */
+.gh-note{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:10px 16px;max-width:600px;margin:16px auto 0;font-size:12px;color:var(--muted);text-align:left}
+.gh-note b{color:var(--text)}
+
+/* NAV */
+.phase-nav{background:var(--bg2);border-bottom:1px solid var(--border);padding:12px 24px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;position:sticky;top:0;z-index:50}
+.phase-btn{font-family:var(--mono);font-size:11px;padding:5px 14px;border:1px solid var(--border2);border-radius:4px;background:transparent;color:var(--muted);cursor:pointer;transition:all .15s}
+.phase-btn:hover{color:var(--text);border-color:var(--muted)}
+.phase-btn.active{color:var(--cyan);border-color:var(--cyan);background:rgba(34,211,238,.07)}
+
+/* MODULE LIST */
+.module-nav{background:var(--bg2);border-bottom:1px solid var(--border);padding:10px 24px;display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.mod-btn{font-family:var(--mono);font-size:10px;padding:4px 10px;border:1px solid var(--border);border-radius:3px;background:transparent;color:var(--dim);cursor:pointer;transition:all .12s}
+.mod-btn:hover{color:var(--muted);border-color:var(--border2)}
+.mod-btn.done{border-color:var(--green);color:var(--green)}
+.mod-btn.partial{border-color:var(--amber);color:var(--amber)}
+
+/* MAIN */
+.content{max-width:1100px;margin:0 auto;padding:24px}
+
+/* PHASE HEADER */
+.phase-header{font-family:var(--mono);font-size:11px;letter-spacing:.15em;color:var(--cyan);text-transform:uppercase;padding:16px 0 8px;border-bottom:1px solid var(--border);margin-bottom:20px}
+
+/* MODULE CARD */
+.module{background:var(--bg2);border:1px solid var(--border);border-radius:10px;margin-bottom:20px;overflow:hidden}
+.module-head{padding:16px 20px;cursor:pointer;display:flex;align-items:center;gap:14px;user-select:none;transition:background .12s}
+.module-head:hover{background:var(--bg3)}
+.module-num{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--dim);width:32px;flex-shrink:0}
+.module-icon{font-size:20px;flex-shrink:0}
+.module-info{flex:1}
+.module-title{font-family:var(--mono);font-size:15px;font-weight:700;color:var(--text)}
+.module-desc{font-size:12px;color:var(--muted);margin-top:2px}
+.module-right{text-align:right;flex-shrink:0}
+.mod-count{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.mod-badge{font-family:var(--mono);font-size:10px;padding:2px 8px;border-radius:3px;margin-top:3px;display:inline-block}
+.badge-ns{background:rgba(61,77,102,.4);color:var(--dim)}
+.badge-ip{background:rgba(251,191,36,.1);color:var(--amber)}
+.badge-done{background:rgba(74,222,128,.1);color:var(--green)}
+.module-chevron{color:var(--dim);font-size:11px;transition:transform .2s;flex-shrink:0}
+.module.open .module-chevron{transform:rotate(90deg)}
+
+.mod-bar{height:3px;background:var(--bg4);margin:0 20px}
+.mod-bar-fill{height:100%;background:var(--cyan);transition:width .4s}
+.module.open .mod-bar{display:none}
+
+.module-body{display:none;border-top:1px solid var(--border)}
+.module.open .module-body{display:block}
+
+/* QUESTION TABLE */
+.q-table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+thead tr{background:var(--bg3)}
+th{font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--muted);padding:10px 12px;text-align:left;border-bottom:1px solid var(--border);text-transform:uppercase;font-weight:600}
+th:first-child{width:42px;text-align:center}
+th:nth-child(2){width:44px}
+th:nth-child(4){width:80px}
+th:nth-child(5){width:80px}
+th:last-child{width:60px}
+
+tbody tr{border-bottom:1px solid rgba(37,46,61,.6);transition:background .1s;cursor:pointer}
+tbody tr:hover{background:rgba(34,211,238,.03)}
+tbody tr.checked{opacity:.45}
+tbody tr:last-child{border-bottom:none}
+
+td{padding:9px 12px;font-size:13px;vertical-align:middle}
+td:first-child{text-align:center}
+
+.cb{width:16px;height:16px;border:1.5px solid var(--border2);border-radius:3px;display:inline-flex;align-items:center;justify-content:center;background:var(--bg3);transition:all .15s;flex-shrink:0}
+tr.checked .cb{background:var(--cyan);border-color:var(--cyan);color:var(--bg)}
+.cb-check{display:none;font-size:10px;font-weight:800;color:var(--bg)}
+tr.checked .cb-check{display:block}
+
+.q-num{font-family:var(--mono);font-size:11px;color:var(--dim)}
+.q-text{color:var(--text);line-height:1.5}
+tr.checked .q-text{text-decoration:line-through;color:var(--dim)}
+
+.tag{display:inline-block;font-family:var(--mono);font-size:9px;padding:2px 7px;border-radius:3px;font-weight:600;letter-spacing:.04em}
+.tag-theory{background:rgba(96,165,250,.12);color:var(--blue);border:1px solid rgba(96,165,250,.25)}
+.tag-code{background:rgba(167,139,250,.12);color:var(--purple);border:1px solid rgba(167,139,250,.25)}
+.tag-debug{background:rgba(248,113,113,.12);color:var(--red);border:1px solid rgba(248,113,113,.25)}
+.tag-design{background:rgba(251,191,36,.12);color:var(--amber);border:1px solid rgba(251,191,36,.25)}
+
+.diff{display:inline-block;font-family:var(--mono);font-size:9px;padding:2px 7px;border-radius:3px;font-weight:700;letter-spacing:.04em}
+.diff-B{background:rgba(74,222,128,.1);color:var(--green)}
+.diff-I{background:rgba(251,191,36,.1);color:var(--amber)}
+.diff-A{background:rgba(248,113,113,.1);color:var(--red)}
+
+.issue-link{font-family:var(--mono);font-size:10px;color:var(--dim);text-decoration:none}
+.issue-link:hover{color:var(--blue)}
+td.issue-cell{font-size:11px}
+
+/* MODULE STATS BAR */
+.mod-stats{display:flex;gap:20px;padding:12px 20px;background:var(--bg3);border-bottom:1px solid var(--border);font-size:12px}
+.ms{color:var(--muted)}
+.ms span{font-family:var(--mono);color:var(--cyan);font-weight:700}
+.mod-prog-bar{flex:1;height:6px;background:var(--bg4);border-radius:3px;overflow:hidden;margin-top:6px;align-self:center;max-width:200px}
+.mod-prog-fill{height:100%;background:var(--cyan);border-radius:3px;transition:width .4s}
+
+/* FOOTER */
+.footer{text-align:center;padding:32px;font-family:var(--mono);font-size:11px;color:var(--dim);border-top:1px solid var(--border);margin-top:20px}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+
+.issue-input{width:52px;font-family:var(--mono);font-size:10px;background:var(--bg3);
+  border:1px solid var(--border2);border-radius:3px;color:var(--muted);
+  padding:3px 5px;text-align:center;outline:none;}
+.issue-input:focus{border-color:var(--cyan);color:var(--text);}
+.issue-open{display:block;font-family:var(--mono);font-size:9px;
+  color:var(--dim);text-decoration:none;margin-top:2px;text-align:center;}
+.issue-open.active{color:var(--blue);}
+.issue-open.active:hover{text-decoration:underline;}
+
+.issue-input{width:52px;font-family:var(--mono);font-size:10px;background:var(--bg3);
+  border:1px solid var(--border2);border-radius:3px;color:var(--muted);
+  padding:3px 5px;text-align:center;outline:none;}
+.issue-input:focus{border-color:var(--cyan);color:var(--text);}
+.issue-open{display:block;font-family:var(--mono);font-size:9px;color:var(--dim);
+  text-decoration:none;margin-top:2px;text-align:center;}
+.issue-open.active{color:var(--blue);}
+.issue-open.active:hover{text-decoration:underline;}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-tag">// complete mastery path</div>
+  <h1>EMBEDDED LINUX ROADMAP</h1>
+  <div class="hero-sub">FROM CROSS-COMPILATION TO PRODUCTION BSP · EVERY CONCEPT · FULL QUESTION BANK</div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-val" id="s-modules">20</div><div class="stat-label">Modules</div></div>
+    <div class="stat"><div class="stat-val" id="s-total">0</div><div class="stat-label">Questions</div></div>
+    <div class="stat"><div class="stat-val">3</div><div class="stat-label">Phases</div></div>
+    <div class="stat"><div class="stat-val">∞</div><div class="stat-label">Extra drills</div></div>
+  </div>
+  <div style="color:var(--muted);font-size:12px;margin-bottom:16px">
+    Foundation — 15 Qs/module &nbsp;·&nbsp; Intermediate — 20 Qs &nbsp;·&nbsp; Advanced — 25 Qs
+  </div>
+  <div class="overall-bar"><div class="overall-fill" id="overall-fill" style="width:0%"></div></div>
+  <div class="overall-label">
+    <b id="done-count">0</b> / <b id="total-count">0</b> questions done &nbsp;
+    <b id="pct-label">0%</b> overall &nbsp;
+    <b id="mod-done">0</b> / <b id="mod-total">20</b> modules complete
+  </div>
+  <div class="gh-note">
+    <b>GitHub sync:</b> Export progress JSON → commit to your repo →
+    GitHub Actions updates README badges automatically.
+    Progress key: <code>emb_linux_mastery_v1</code> (browser localStorage)
+  </div>
+</div>
+
+<nav class="phase-nav">
+  <button class="phase-btn active" onclick="filterPhase(0)">All phases</button>
+  <button class="phase-btn" onclick="filterPhase(1)">Phase 01 · Foundation</button>
+  <button class="phase-btn" onclick="filterPhase(2)">Phase 02 · Intermediate</button>
+  <button class="phase-btn" onclick="filterPhase(3)">Phase 03 · Advanced</button>
+</nav>
+
+<div class="module-nav" id="mod-nav"></div>
+
+<div class="content" id="content"></div>
+
+<div class="footer">EMBEDDED LINUX MASTERY · 20 MODULES · BUILD. BOOT. DEBUG. REPEAT.</div>
+
+<script>
+const SKEY = 'emb_linux_mastery_v1';
+const GH_REPO = 'Srivathsan98/C-Mastery'; // update to your EmbeddedLinux repo
+
+// Question format: [text, type, difficulty]
+// type: T=theory, C=code, D=debug, S=design
+// difficulty: B=beginner, I=intermediate, A=advanced
+
+const MODULES = [
+// ─── PHASE 1 — FOUNDATION ───────────────────────────────────────────────────
+{
+  id:'m01', phase:1, num:'01', icon:'🔨', title:'Cross-Compilation & Toolchain',
+  desc:'GCC cross-compiler, sysroot, ARCH/CROSS_COMPILE, static vs dynamic linking, gdbserver.',
+  qs:[
+    ['What is cross-compilation? Why is it needed for embedded targets?','T','B'],
+    ['What does the CROSS_COMPILE variable do in a kernel or U-Boot build?','T','B'],
+    ['Explain the components of a GNU toolchain: binutils, gcc, glibc.','T','B'],
+    ['What is a sysroot? Why does a cross-compiler need one?','T','B'],
+    ['Difference between arm-linux-gnueabi and arm-linux-gnueabihf?','T','B'],
+    ['What is Crosstool-NG and when would you use it instead of a pre-built toolchain?','T','B'],
+    ['How do you verify a cross-compiled binary targets the correct architecture?','C','B'],
+    ['What is the difference between static and dynamic linking? Trade-offs for embedded?','T','B'],
+    ['How do you cross-compile a simple C program for ARM and run it with QEMU?','C','B'],
+    ['What is gdbserver? How does remote debugging with it work?','T','B'],
+    ['Explain the role of ld-linux.so (dynamic linker) on an embedded target.','T','B'],
+    ['What does ldd show on a cross-compiled binary? What does "not a dynamic executable" mean?','C','B'],
+    ['How do you pass extra CFLAGS/LDFLAGS during cross-compilation of an autotools project?','C','B'],
+    ['What is pkg-config and how do you configure it for a cross-compilation sysroot?','T','B'],
+    ['What is the difference between gcc --sysroot and -I / -L flags?','T','B'],
+    ['How do you build a shared library (.so) for an embedded target and deploy it?','C','I'],
+    ['Explain RPATH vs LD_LIBRARY_PATH for shared library lookup on target.','T','I'],
+    ['What is Buildroot vs Crosstool-NG vs a distro toolchain — when to use each?','T','I'],
+    ['How do you add a custom library to a Buildroot toolchain sysroot?','C','I'],
+    ['What causes "Illegal instruction" when running a cross-compiled binary on target?','D','I'],
+  ]
+},
+{
+  id:'m02', phase:1, num:'02', icon:'🥾', title:'U-Boot Bootloader',
+  desc:'Boot sequence, SPL, environment variables, FIT images, commands, porting basics.',
+  qs:[
+    ['Describe the full embedded boot sequence from power-on to kernel start.','T','B'],
+    ['What is SPL (Secondary Program Loader)? What does it initialize?','T','B'],
+    ['What U-Boot commands do you use to load a kernel over TFTP?','C','B'],
+    ['What are U-Boot environment variables? How do you persist them?','T','B'],
+    ['What is the difference between bootm, bootz, and booti?','T','B'],
+    ['How do you check the CRC of a U-Boot image?','C','B'],
+    ['What is a FIT image? What can it contain?','T','B'],
+    ['How does U-Boot pass the device tree blob (DTB) to the kernel?','T','B'],
+    ['What is the bootargs environment variable? Give an example.','T','B'],
+    ['How do you add a custom U-Boot command?','C','B'],
+    ['What is Falcon mode in U-Boot? What are its advantages?','T','B'],
+    ['How do you implement an A/B boot scheme in U-Boot?','T','I'],
+    ['What is the Device Model (DM) in U-Boot? Why was it introduced?','T','I'],
+    ['Explain how to port U-Boot to a new board: minimum files to add.','T','I'],
+    ['How do you add a new driver in U-Boot using the Driver Model?','C','I'],
+    ['What is U-Boot Verified Boot? How do you sign a FIT image with RSA?','T','I'],
+    ['How does U-Boot handle DDR initialization — what happens before SPL runs?','T','I'],
+    ['What is saveenv? What flash partition does it write to?','T','I'],
+    ['Debug: U-Boot hangs after "DDR init". What are the likely causes?','D','A'],
+    ['How do you add SCMI (System Control and Management Interface) support to SPL?','T','A'],
+  ]
+},
+{
+  id:'m03', phase:1, num:'03', icon:'🌳', title:'Device Tree',
+  desc:'DTS/DTB format, nodes, properties, phandles, overlays, common bindings.',
+  qs:[
+    ['What is a device tree? Why was it introduced for embedded Linux?','T','B'],
+    ['What is the difference between DTS, DTSI, and DTB?','T','B'],
+    ['What is the compatible property? How does the kernel match a driver to a DT node?','T','B'],
+    ['What does the reg property describe in a DT node?','T','B'],
+    ['What are phandles? Give an example of a clock consumer using one.','T','B'],
+    ['How do you compile a DTS to DTB using dtc?','C','B'],
+    ['How do you inspect a compiled DTB with fdtdump?','C','B'],
+    ['What is the interrupts property and how is the interrupt specifier formatted?','T','B'],
+    ['How do you add an I2C device node to a device tree?','C','B'],
+    ['What is a pinctrl node? How do you define and use pin-mux states?','T','B'],
+    ['What is a DTBO (Device Tree Binary Overlay)? When would you use one?','T','B'],
+    ['How do you load a DTBO at runtime on a running Linux system?','C','I'],
+    ['What are the gpio and gpios properties in DT? What is a GPIO specifier?','T','I'],
+    ['How do you describe a regulator (power supply) node in DT?','T','I'],
+    ['What are chosen and memory nodes used for in DT?','T','I'],
+    ['How does the kernel pass command-line arguments via device tree?','T','I'],
+    ['Debug: driver probe fails with "No device found". How do you investigate DT?','D','I'],
+    ['How do you describe a MIPI-CSI2 camera pipeline in device tree?','T','A'],
+    ['What are DT graph bindings (port/endpoint)? When are they used?','T','A'],
+    ['How do you validate a DT binding against upstream YAML schema?','C','A'],
+  ]
+},
+{
+  id:'m04', phase:1, num:'04', icon:'📁', title:'Root Filesystem & Init',
+  desc:'Filesystem types, BusyBox, systemd, initramfs, read-only rootfs, overlayfs.',
+  qs:[
+    ['What is a root filesystem? What must it contain minimally?','T','B'],
+    ['What is BusyBox? Why is it used in embedded systems?','T','B'],
+    ['Difference between ext4, squashfs, ubifs, and jffs2 — when to use each?','T','B'],
+    ['What is initramfs? How does it differ from initrd?','T','B'],
+    ['How do you create a minimal initramfs with BusyBox?','C','B'],
+    ['What is SysVinit? How does /etc/inittab control startup?','T','B'],
+    ['How does systemd differ from SysVinit for embedded Linux?','T','B'],
+    ['How do you write a systemd service file for an embedded application?','C','B'],
+    ['What is the purpose of /proc, /sys, and /dev in a rootfs?','T','B'],
+    ['How does udev (or mdev) manage device nodes?','T','B'],
+    ['What is tmpfs? Why is it used for /tmp and /run in embedded systems?','T','B'],
+    ['How do you implement a read-only rootfs with overlayfs for writes?','T','I'],
+    ['What is the /etc/fstab file? Write an entry to mount a squashfs image.','C','I'],
+    ['How do you reduce rootfs size for a constrained embedded target?','T','I'],
+    ['What is a swapfile vs swap partition? Is swap common in embedded?','T','I'],
+    ['How do you persist data across reboots in a read-only rootfs setup?','T','I'],
+    ['Explain how container_of works conceptually in the context of embedded init.','T','I'],
+    ['How do you debug a boot failure: kernel starts but init fails to run?','D','A'],
+    ['What is a dracut initramfs vs a manually built one?','T','A'],
+    ['How do you implement atomic OTA updates using A/B rootfs partitions?','T','A'],
+  ]
+},
+{
+  id:'m05', phase:1, num:'05', icon:'⚡', title:'Kernel Configuration & Build',
+  desc:'Kconfig, menuconfig, defconfig, kernel command line, module vs built-in, zImage vs Image.',
+  qs:[
+    ['What is Kconfig? What does menuconfig display?','T','B'],
+    ['What is the difference between =y (built-in), =m (module), and not set?','T','B'],
+    ['What is a defconfig? How do you use one and create your own?','T','B'],
+    ['What is the difference between zImage, Image, uImage, and bzImage?','T','B'],
+    ['What is LOCALVERSION and how do you set it?','T','B'],
+    ['How do you build only a specific kernel subsystem or driver?','C','B'],
+    ['What is make -j$(nproc) doing for a kernel build?','T','B'],
+    ['How does the kernel command line work? How is it set from U-Boot?','T','B'],
+    ['What is initramfs built into the kernel image? How do you configure it?','T','B'],
+    ['What are CONFIG_EXPERT, CONFIG_EMBEDDED flags for?','T','B'],
+    ['How do you enable DEBUG_INFO for kernel debugging?','C','I'],
+    ['What is a tiny/minimal kernel config baseline? What tool creates one?','T','I'],
+    ['How do you apply a patch to the kernel source with git am or patch?','C','I'],
+    ['What is CONFIG_PREEMPT vs CONFIG_PREEMPT_RT? What does PREEMPT_RT enable?','T','I'],
+    ['How do you configure the kernel for real-time use with PREEMPT_RT?','T','I'],
+    ['What is out-of-tree module build? Write a Makefile for one.','C','I'],
+    ['How do you reduce kernel image size for an embedded target?','T','I'],
+    ['Debug: kernel builds but panics at boot with "VFS: Cannot open root device". Cause?','D','A'],
+    ['What is kernel module signing? How do you enforce it?','T','A'],
+    ['How do you use scripts/kconfig/merge_config.sh for automated defconfig generation?','C','A'],
+  ]
+},
+
+// ─── PHASE 2 — INTERMEDIATE ─────────────────────────────────────────────────
+{
+  id:'m06', phase:2, num:'06', icon:'🏗️', title:'Yocto Project — Core',
+  desc:'Layers, BitBake, recipes, classes, MACHINE, DISTRO, IMAGE_INSTALL.',
+  qs:[
+    ['What is the Yocto Project? How does it differ from Buildroot?','T','B'],
+    ['What is BitBake? How does it process a recipe?','T','B'],
+    ['Explain the layer architecture: what is a meta- layer?','T','B'],
+    ['What is a .bb recipe file? Name and describe its key variables.','T','B'],
+    ['What are DEPENDS and RDEPENDS? When do you use each?','T','B'],
+    ['What is a .bbclass file? Give an example of one that is widely used.','T','B'],
+    ['What does IMAGE_INSTALL mean? How do you add your app to an image?','T','B'],
+    ['What is MACHINE? What does the machine configuration define?','T','B'],
+    ['What is DISTRO? What is a DISTRO_FEATURES variable?','T','B'],
+    ['How do you run a BitBake build and interpret the output?','C','B'],
+    ['What is a bbappend file? How does it extend an upstream recipe?','T','I'],
+    ['How do you add a patch to an existing recipe using SRC_URI?','C','I'],
+    ['What is the PACKAGECONFIG mechanism in BitBake?','T','I'],
+    ['How do you create a custom meta- layer from scratch?','C','I'],
+    ['What is a multiconfig build in Yocto?','T','I'],
+    ['Explain shared state (sstate) cache. How does it speed up builds?','T','I'],
+    ['What does devtool add / devtool modify do?','C','I'],
+    ['How do you generate a Yocto SDK and use it for cross-development?','T','I'],
+    ['Debug: BitBake fetch fails with "Unable to fetch URL". How do you fix this?','D','I'],
+    ['What is hash equivalence in Yocto and why does it matter for CI?','T','A'],
+  ]
+},
+{
+  id:'m07', phase:2, num:'07', icon:'📦', title:'Yocto Project — Advanced',
+  desc:'Wic images, license compliance, SPDX, SDK, eSDK, custom distros.',
+  qs:[
+    ['What is a Wic image? How is it different from a raw image?','T','I'],
+    ['Write a .wks file to create a 2-partition SD card image.','C','I'],
+    ['What is meta-openembedded? Name three layers it provides.','T','I'],
+    ['How do you configure a minimal read-only rootfs in Yocto?','T','I'],
+    ['What is IMAGE_FEATURES? Give three useful examples.','T','I'],
+    ['How do you add systemd as init manager in Yocto?','C','I'],
+    ['What is the difference between core-image-minimal and core-image-full-cmdline?','T','I'],
+    ['How do you handle license compliance in Yocto? What does SPDX generate?','T','I'],
+    ['What is an eSDK? How does it differ from a standard SDK?','T','I'],
+    ['How do you use devtool to test kernel changes without full rebuild?','C','I'],
+    ['What is a multilib configuration in Yocto?','T','A'],
+    ['How do you add a proprietary binary blob (pre-compiled) to a Yocto image?','C','A'],
+    ['What is the Yocto test framework (oe-selftest)? How do you write a runtime test?','T','A'],
+    ['How do you set up a shared sstate mirror for a CI/CD pipeline?','T','A'],
+    ['What is hash equivalence and how does it improve incremental builds?','T','A'],
+    ['How do you configure the kernel in Yocto using a .cfg fragment?','C','A'],
+    ['Debug: do_compile fails in a recipe. How do you isolate and debug it interactively?','D','A'],
+    ['How do you implement license manifest generation in a Yocto release pipeline?','T','A'],
+    ['What is meta-security? What hardening features does it provide?','T','A'],
+    ['How do you reduce Yocto build time by 50%? List concrete techniques.','T','A'],
+    ['How do you generate a reproducible build in Yocto?','T','A'],
+    ['What is uninative in Yocto and why does it matter for reproducibility?','T','A'],
+    ['How does Yocto handle kernel module packaging?','T','A'],
+    ['Write a recipe that cross-compiles a CMake project and installs it to the rootfs.','C','A'],
+    ['How do you add SWUPDATE or RAUC OTA framework to a Yocto image?','T','A'],
+  ]
+},
+{
+  id:'m08', phase:2, num:'08', icon:'🔌', title:'Peripheral Integration — I2C & SPI',
+  desc:'Linux I2C/SPI subsystems, userspace tools, kernel drivers, device tree bindings.',
+  qs:[
+    ['How does the Linux I2C subsystem work? What layers are involved?','T','B'],
+    ['What does i2cdetect do? How do you interpret its output?','C','B'],
+    ['How do you read a register from an I2C device using i2cget?','C','B'],
+    ['What is SMBus? How does it differ from full I2C?','T','B'],
+    ['How do you describe an I2C device in device tree and bind a driver?','C','B'],
+    ['What is the spidev driver? How do you use it from userspace?','C','B'],
+    ['How do you set SPI mode (CPOL/CPHA) and speed in userspace?','C','B'],
+    ['Describe how SPI full-duplex transfer works at the kernel level.','T','B'],
+    ['How do you write a minimal I2C kernel driver using the new i2c_driver API?','C','I'],
+    ['What is regmap? Why is it preferred over direct register I/O in drivers?','T','I'],
+    ['How does regmap handle I2C vs SPI vs MMIO transparently?','T','I'],
+    ['What is I2C clock stretching? How does it affect driver behavior?','T','I'],
+    ['How do you handle a multi-function I2C device (multiple sub-devices)?','T','I'],
+    ['Debug: I2C device shows as UU in i2cdetect. What does that mean?','D','I'],
+    ['Debug: SPI transfer returns all 0xFF. What are the likely causes?','D','I'],
+    ['What is I3C? How does it improve over I2C?','T','A'],
+    ['How do you implement DMA-backed SPI transfers in a kernel driver?','T','A'],
+    ['How do you use oscilloscope or logic analyzer to debug I2C timing issues?','T','A'],
+    ['What is regmap cache? When can it cause stale data issues?','T','A'],
+    ['How do you write a DT binding YAML schema for a new I2C sensor?','C','A'],
+  ]
+},
+{
+  id:'m09', phase:2, num:'09', icon:'📡', title:'Peripheral Integration — GPIO, UART, CAN',
+  desc:'libgpiod, GPIO interrupts, serial port config, SocketCAN on Linux.',
+  qs:[
+    ['What is the difference between legacy sysfs GPIO and the new character device GPIO?','T','B'],
+    ['How do you use gpiodetect and gpioget from the libgpiod tools?','C','B'],
+    ['How do you configure a GPIO as output and set it high from userspace?','C','B'],
+    ['How do you configure serial port settings with termios in C?','C','B'],
+    ['What are the key termios flags for 8N1 115200 baud configuration?','T','B'],
+    ['How does RS-485 half-duplex differ from RS-232? How is DE/RE controlled in Linux?','T','B'],
+    ['What is SocketCAN? How do you bring up a CAN interface with ip link?','C','B'],
+    ['How do you send and receive CAN frames using candump and cansend?','C','B'],
+    ['How do you configure CAN bitrate and start the interface?','C','B'],
+    ['What is CAN FD? How does it differ from classic CAN?','T','B'],
+    ['How do you use a GPIO interrupt to detect an edge event in a kernel driver?','C','I'],
+    ['What is gpio_to_irq? How do you request a threaded GPIO interrupt?','C','I'],
+    ['How do you configure RS-485 in Linux using the SER_RS485_ENABLED flag?','C','I'],
+    ['How do you use a raw CAN socket in C to send a custom frame?','C','I'],
+    ['How do you set CAN filters on a raw socket to only receive specific IDs?','C','I'],
+    ['What is CAN bus-off state? How does it recover?','T','I'],
+    ['How do you enable CAN FD on a supported interface with ip link?','C','A'],
+    ['Debug: CAN interface comes up but no frames received. Checklist?','D','A'],
+    ['How does the Linux SPI NOR subsystem (MTD) interact with flash storage?','T','A'],
+    ['How do you add a new GPIO expander driver (e.g. over I2C) in the kernel?','C','A'],
+  ]
+},
+{
+  id:'m10', phase:2, num:'10', icon:'🎥', title:'V4L2 & Camera Pipeline',
+  desc:'V4L2 capture, formats, buffers, mmap/dmabuf, media controller, subdevices.',
+  qs:[
+    ['What is V4L2? What types of devices does it support?','T','B'],
+    ['How do you enumerate V4L2 devices and their capabilities?','C','B'],
+    ['What is VIDIOC_QUERYCAP? What information does it return?','T','B'],
+    ['What is VIDIOC_S_FMT? How do you select pixel format and resolution?','C','B'],
+    ['What are V4L2 buffer types? Explain MMAP vs USERPTR vs DMABUF.','T','B'],
+    ['Write the sequence of ioctl calls to start a V4L2 MMAP capture loop.','C','B'],
+    ['What is VIDIOC_QBUF and VIDIOC_DQBUF? Describe the buffer queue cycle.','T','B'],
+    ['What pixel formats are common in embedded (NV12, YUYV, MJPEG)? When to use each?','T','B'],
+    ['How do you use v4l2-ctl to list formats and set controls from command line?','C','B'],
+    ['What are V4L2 controls? How do you set brightness/exposure/white-balance?','C','B'],
+    ['What is the media controller framework? How does it extend V4L2?','T','I'],
+    ['What is a V4L2 sub-device? How does it model ISP pipeline stages?','T','I'],
+    ['How does DMA-BUF enable zero-copy between V4L2 capture and GPU/CUDA?','T','I'],
+    ['How do you stream from V4L2 directly into a GStreamer pipeline?','C','I'],
+    ['What is V4L2 M2M (memory-to-memory)? How is it used for hardware encoding?','T','I'],
+    ['Debug: VIDIOC_QBUF returns EINVAL. What are the common causes?','D','I'],
+    ['How do you configure a MIPI-CSI2 camera pipeline using the media controller API?','T','A'],
+    ['What is the V4L2 request API? When is it needed?','T','A'],
+    ['How do you implement a V4L2 platform driver for a custom camera sensor?','T','A'],
+    ['How do you profile V4L2 capture latency and find bottlenecks?','T','A'],
+  ]
+},
+
+// ─── PHASE 3 — ADVANCED ─────────────────────────────────────────────────────
+{
+  id:'m11', phase:3, num:'11', icon:'🏗️', title:'BSP Development',
+  desc:'Board bring-up, DDR init, clock tree, power domains, SCMI, new board port.',
+  qs:[
+    ['What is a BSP? What does it typically contain for an embedded Linux product?','T','B'],
+    ['Describe the power-on reset to first serial output sequence on a typical SoC.','T','B'],
+    ['What is DDR training? Why is it critical and what happens if it fails?','T','I'],
+    ['What is pinctrl subsystem? How do you configure pin-mux in DT?','T','I'],
+    ['What is a clock tree? How do you model it in device tree with CCF?','T','I'],
+    ['What is CCF (Common Clock Framework)? How does a driver use clk_get/clk_enable?','T','I'],
+    ['What are power domains in Linux? How are they modeled in DT?','T','I'],
+    ['How do you add PMIC (power management IC) support in device tree?','T','I'],
+    ['What is SCMI? What operations does it abstract in i.MX95?','T','I'],
+    ['How do you validate that a new SoC platform boots correctly step-by-step?','T','I'],
+    ['How do you bring up a new carrier board with an existing SoM (System on Module)?','T','I'],
+    ['What tools do you use to profile power consumption on an embedded board?','T','I'],
+    ['Debug: system hangs after U-Boot, before kernel prints. How do you investigate?','D','A'],
+    ['How do you add a new SoC clock driver using CCF?','C','A'],
+    ['How does the Linux regulator framework work? How do you implement a regulator driver?','T','A'],
+    ['What is PSCI (Power State Coordination Interface)? How does it work with ARM TrustZone?','T','A'],
+    ['How do you profile DDR bandwidth on a running embedded system?','T','A'],
+    ['What is the mailbox framework? How do RPROC and SCMI use it?','T','A'],
+    ['How do you port the Linux kernel to a completely new SoC architecture?','T','A'],
+    ['How does the IOMMU interact with DMA in a multi-master SoC system?','T','A'],
+    ['What is GenericPHY and how does the Phy framework work in the kernel?','T','A'],
+    ['How do you configure a multi-display setup in Linux device tree?','T','A'],
+    ['What is the DRM/KMS subsystem? How does a display driver interface with it?','T','A'],
+    ['How do you measure and reduce board bring-up time from reset to login prompt?','T','A'],
+    ['What is OPTEE and how is it integrated into the boot chain?','T','A'],
+  ]
+},
+{
+  id:'m12', phase:3, num:'12', icon:'⚙️', title:'Linux Device Drivers — Deep Dive',
+  desc:'Platform drivers, IRQ, DMA, memory, synchronization, power management.',
+  qs:[
+    ['Explain the complete lifecycle of a platform driver from probe to remove.','T','I'],
+    ['What is devm_request_irq? Why is the devm_ prefix preferred?','T','I'],
+    ['How do you implement a threaded IRQ handler? When should you use one?','C','I'],
+    ['What is the difference between kmalloc and vmalloc? When to use each?','T','I'],
+    ['How does devm_ioremap work? What does it return?','C','I'],
+    ['What is ioread32/iowrite32? Why not use direct pointer dereference?','T','I'],
+    ['How do you implement a DMA coherent buffer in a driver?','C','I'],
+    ['What is scatter-gather DMA? When is it used instead of single mapping?','T','I'],
+    ['How do you add runtime PM support to a platform driver?','C','I'],
+    ['What is the difference between runtime PM and system suspend/resume?','T','I'],
+    ['How do you implement ioctl in a driver? What is the _IOW/_IOR macro?','C','I'],
+    ['What is a completion variable? When is it preferable to a mutex?','T','I'],
+    ['Explain how copy_to_user and copy_from_user work and why they matter.','T','I'],
+    ['Debug: driver probe is never called. How do you diagnose this?','D','I'],
+    ['How do you implement a zero-copy path from camera V4L2 to CUDA using DMA-BUF?','T','A'],
+    ['What is the DMA engine framework? Write code to use it for a peripheral.','C','A'],
+    ['How do you use debugfs to expose driver internals at runtime?','C','A'],
+    ['What is IOMMU in driver context? How does it affect DMA addressing?','T','A'],
+    ['How do you write a driver that supports both DT and ACPI enumeration?','T','A'],
+    ['What are the notifier chains in the kernel? Give a driver use case.','T','A'],
+    ['How do you implement a network driver using NAPI?','C','A'],
+    ['What is the regmap IRQ controller framework?','T','A'],
+    ['How do you safely access device memory with memory barriers in a driver?','T','A'],
+    ['Debug: kernel oops in a driver interrupt handler. How do you read the oops?','D','A'],
+    ['What is the pinctrl consumer API? How does a driver request pin states?','C','A'],
+  ]
+},
+{
+  id:'m13', phase:3, num:'13', icon:'🚀', title:'Boot Time Optimization',
+  desc:'Bootchart, systemd-analyze, kernel reduction, initramfs, Falcon mode.',
+  qs:[
+    ['What tools measure Linux boot time end-to-end?','T','I'],
+    ['How does bootchart work? How do you interpret its output?','C','I'],
+    ['What does systemd-analyze blame show?','C','I'],
+    ['How do you use systemd-analyze critical-chain?','C','I'],
+    ['What is the impact of CONFIG_PREEMPT on boot time?','T','I'],
+    ['How do you reduce kernel size without breaking functionality?','T','I'],
+    ['How does building initramfs into the kernel image affect boot time?','T','I'],
+    ['What is Falcon mode (SPL-direct-boot) and how much time does it save?','T','I'],
+    ['How do you parallelize systemd service startup?','C','I'],
+    ['What is socket activation in systemd? How does it reduce boot time?','T','I'],
+    ['How do you measure and optimize U-Boot boot time?','T','A'],
+    ['What is CONFIG_ASYNC_DELAY? How does async driver probe help boot time?','T','A'],
+    ['How do you profile exactly where time is spent during kernel init?','T','A'],
+    ['What is kexec? How can it reduce subsequent boot times?','T','A'],
+    ['Debug: boot regression adds 2 seconds. How do you find the culprit?','D','A'],
+    ['How do you implement a "fast boot" path that skips non-critical init?','T','A'],
+    ['What is lazy module loading and how does it affect boot time?','T','A'],
+    ['How do you reduce NAND/eMMC read time during kernel decompress?','T','A'],
+    ['What is the impact of DT scanning on boot time for large DTs?','T','A'],
+    ['How do you achieve sub-1-second boot from power-on to application start?','T','A'],
+    ['What role does XZ vs LZ4 kernel compression play in boot time?','T','A'],
+    ['How does read-ahead on eMMC affect kernel load time?','T','A'],
+    ['What is the benefit of a pre-linked kernel for boot time?','T','A'],
+    ['How do you profile systemd service dependencies to flatten the chain?','C','A'],
+    ['What is userspace in an "instant on" product? How is state preserved?','T','A'],
+  ]
+},
+{
+  id:'m14', phase:3, num:'14', icon:'🔋', title:'Power Management',
+  desc:'CPUfreq, cpuidle, runtime PM, system suspend, wakeup sources.',
+  qs:[
+    ['What is CPUfreq? Name three governors and their use cases.','T','I'],
+    ['What is cpuidle? What are C-states?','T','I'],
+    ['How do you check current CPU frequency from userspace?','C','I'],
+    ['What is the difference between suspend-to-RAM and suspend-to-disk?','T','I'],
+    ['How does runtime PM work in a kernel driver?','T','I'],
+    ['What is pm_runtime_enable / pm_runtime_get_sync?','C','I'],
+    ['How do you add a wakeup source so a device can wake the system from suspend?','C','I'],
+    ['What is regulator framework? How do a driver use regulator_enable?','T','I'],
+    ['What is DVFS (Dynamic Voltage and Frequency Scaling)?','T','I'],
+    ['How do you measure system power consumption using PMIC registers?','T','I'],
+    ['What is the Energy Aware Scheduler (EAS) in Linux?','T','A'],
+    ['How does big.LITTLE / DynamIQ work with CPUfreq on ARM?','T','A'],
+    ['What is IPA (Intelligent Power Allocation) thermal framework?','T','A'],
+    ['How do you implement a custom thermal cooling device?','C','A'],
+    ['Debug: system does not wake from suspend. Checklist?','D','A'],
+    ['How do you use the Device Link API to model power dependencies?','T','A'],
+    ['What is SCPI/SCMI and how does it interact with power management?','T','A'],
+    ['How does wake-on-LAN work in a Linux network driver?','T','A'],
+    ['How do you profile battery drain to identify top power consumers?','T','A'],
+    ['What is the "autosuspend" feature in runtime PM?','T','A'],
+    ['How do you configure cpufreq governor from DT?','C','A'],
+    ['What is the thermal zone / cooling device binding in DT?','T','A'],
+    ['How do you implement idle injection for thermal management?','T','A'],
+    ['What is cpu-freq-boost? When should it be enabled/disabled?','T','A'],
+    ['How does power domain gating work at the SoC level vs kernel PM?','T','A'],
+  ]
+},
+{
+  id:'m15', phase:3, num:'15', icon:'🔐', title:'Secure Boot & Security',
+  desc:'Chain of trust, U-Boot verified boot, TrustZone, OP-TEE, secureboot, HSM.',
+  qs:[
+    ['What is secure boot? Describe the chain of trust from ROM to kernel.','T','I'],
+    ['How does U-Boot verified boot work with RSA-signed FIT images?','T','I'],
+    ['How do you generate keys and sign a FIT image for U-Boot verified boot?','C','I'],
+    ['What is ARM TrustZone? What is the difference between normal and secure world?','T','I'],
+    ['What is OP-TEE? What is a trusted application (TA)?','T','I'],
+    ['What is RPMB (Replay Protected Memory Block)? What is it used for?','T','I'],
+    ['What is eFuse? What information is typically fused in production?','T','I'],
+    ['What is a Hardware Security Module (HSM)? How does it differ from software key storage?','T','I'],
+    ['How do you enable dm-verity for rootfs integrity verification?','T','I'],
+    ['What is TPM 2.0? How do you use it for sealed key storage in Linux?','T','I'],
+    ['How do you write a minimal OP-TEE trusted application?','C','A'],
+    ['What is remote attestation in the context of embedded devices?','T','A'],
+    ['How does PKCS#11 interface with an HSM or TPM from application code?','T','A'],
+    ['Debug: kernel fails to boot with "Kernel image not verified". How to fix?','D','A'],
+    ['What is UEFI Secure Boot on embedded? How does it compare to U-Boot verified boot?','T','A'],
+    ['How does IMA (Integrity Measurement Architecture) work in Linux?','T','A'],
+    ['What is the difference between dm-verity and IMA?','T','A'],
+    ['How do you configure KASLR on an embedded target?','T','A'],
+    ['What is SMEP/SMAP and how do they harden the kernel?','T','A'],
+    ['How do you implement secure OTA firmware update with key rotation?','T','A'],
+    ['What is the role of the BL31 ARM Trusted Firmware layer?','T','A'],
+    ['How do you fuse a device to prevent JTAG debugging in production?','T','A'],
+    ['What is the Linux IMA/EVM framework?','T','A'],
+    ['How do you implement a measured boot with a TPM event log?','T','A'],
+    ['What is confidential computing and how does CCA (Confidential Compute Architecture) change embedded security?','T','A'],
+  ]
+},
+{
+  id:'m16', phase:3, num:'16', icon:'📊', title:'Performance Analysis & Tracing',
+  desc:'perf, ftrace, eBPF/bpftrace, latency analysis, real-time tuning.',
+  qs:[
+    ['How do you use perf stat to measure IPC and cache miss rate?','C','I'],
+    ['How do you use perf record and generate a flame graph?','C','I'],
+    ['What is ftrace? How do you enable function tracing for a specific subsystem?','C','I'],
+    ['How do you use trace-cmd to record and report kernel events?','C','I'],
+    ['What is irqsoff tracer? How do you use it to measure IRQ latency?','C','I'],
+    ['What is the preemptoff tracer?','C','I'],
+    ['How do you write a bpftrace one-liner to trace open() syscalls?','C','I'],
+    ['What BCC tools are most useful for embedded Linux performance debugging?','T','I'],
+    ['How do you profile a userspace application with perf on an embedded target?','C','I'],
+    ['What is cyclictest? How do you use it to measure real-time latency?','C','I'],
+    ['How do you use kernelshark to visualize ftrace data?','C','A'],
+    ['What is LTTng? How does it differ from ftrace?','T','A'],
+    ['How do you trace DMA transfers from submission to completion?','T','A'],
+    ['Debug: random latency spikes of 500µs in a real-time task. Investigation steps?','D','A'],
+    ['How do you use perf mem to analyze memory access patterns?','C','A'],
+    ['What is hwlat tracer? What does it detect?','T','A'],
+    ['How do you set CPU isolation (isolcpus) for real-time tasks?','C','A'],
+    ['What is IRQ affinity and how do you configure it for determinism?','C','A'],
+    ['How does scheduler migration affect real-time latency?','T','A'],
+    ['What is PREEMPT_RT and what latency guarantees does it provide?','T','A'],
+    ['How do you use eBPF to count context switches per CPU?','C','A'],
+    ['How do you detect priority inversions on a PREEMPT_RT system?','T','A'],
+    ['What is the significance of wakeup latency vs execution latency?','T','A'],
+    ['How do you tune the Linux scheduler for a mixed RT/non-RT workload?','T','A'],
+    ['How do you measure interrupt and scheduling jitter on a bare-metal vs Linux system?','T','A'],
+  ]
+},
+{
+  id:'m17', phase:3, num:'17', icon:'🔄', title:'OTA Updates & Reliability',
+  desc:'SWUpdate, RAUC, Mender, A/B partitions, rollback, watchdog.',
+  qs:[
+    ['What is OTA (Over-the-Air) update? What are the key reliability requirements?','T','I'],
+    ['What is an A/B partition scheme? How does it enable atomic updates?','T','I'],
+    ['What is SWUpdate? What update strategies does it support?','T','I'],
+    ['What is RAUC? How does it compare to SWUpdate?','T','I'],
+    ['What is Mender? What does the Mender client do?','T','I'],
+    ['What is a hardware watchdog? How do you use it from Linux userspace?','C','I'],
+    ['How do you implement a software watchdog daemon?','C','I'],
+    ['What is u-boot-env for RAUC? How does it track boot counters?','T','I'],
+    ['How do you sign an update package in SWUpdate?','C','I'],
+    ['How do you rollback after a failed update?','T','I'],
+    ['How do you implement delta updates to reduce OTA payload size?','T','A'],
+    ['What is the role of dm-verity in verifying OTA update integrity?','T','A'],
+    ['How does RAUC integrate with systemd for boot slot management?','T','A'],
+    ['How do you test OTA update reliability with power failure simulation?','T','A'],
+    ['Debug: device fails to boot after update. How do you recover remotely?','D','A'],
+    ['What is the OSTree / libostree approach to updates?','T','A'],
+    ['How do you handle configuration file migration during an OTA update?','T','A'],
+    ['What is the SWUP image format? How do you write a sw-description file?','C','A'],
+    ['How do you implement end-to-end update encryption and signing?','T','A'],
+    ['How do you manage partial updates for large multi-component systems?','T','A'],
+    ['What is the TPM role in OTA update security?','T','A'],
+    ['How do you enforce a maximum boot attempt counter in U-Boot?','C','A'],
+    ['What is Hawkbit? How does it serve as an OTA management backend?','T','A'],
+    ['How do you test OTA rollback scenarios in a CI/CD pipeline?','T','A'],
+    ['What is FOTA vs SOTA? How do they differ in automotive vs IoT embedded?','T','A'],
+  ]
+},
+{
+  id:'m18', phase:3, num:'18', icon:'🧰', title:'Debugging Embedded Systems',
+  desc:'JTAG, OpenOCD, GDB, kernel oops, core dumps, strace, KASAN, UBSAN.',
+  qs:[
+    ['What is JTAG? What can you do with it on an embedded system?','T','I'],
+    ['What is SWD (Serial Wire Debug)? How does it relate to JTAG?','T','I'],
+    ['What is OpenOCD? How do you connect to a target and halt the CPU?','C','I'],
+    ['How do you use GDB with OpenOCD for hardware debugging?','C','I'],
+    ['How do you read a kernel Oops message and find the offending code?','D','I'],
+    ['What is KASAN (Kernel Address Sanitizer)? What bugs does it detect?','T','I'],
+    ['What is UBSAN in the kernel? What undefined behaviors does it catch?','T','I'],
+    ['How do you enable and interpret SLUB debugging output?','C','I'],
+    ['How do you generate a kernel core dump (kdump)?','C','I'],
+    ['How do you use strace to debug a failing userspace app on target?','C','I'],
+    ['What is lockdep? How do you interpret a lockdep warning?','T','A'],
+    ['How do you use KGDB (Kernel GDB) for remote kernel debugging?','C','A'],
+    ['What does addr2line do? How do you find source location from a crash address?','C','A'],
+    ['Debug: intermittent kernel panic on production hardware. Investigation strategy?','D','A'],
+    ['How do you debug a DMA corruption issue?','D','A'],
+    ['What is dynamic debug (dyndbg)? How do you enable module debug prints at runtime?','C','A'],
+    ['How do you use KFENCE (Kernel Electric Fence)?','T','A'],
+    ['What is kmemcheck (deprecated) vs KASAN vs SLUB debug?','T','A'],
+    ['How do you debug a hard lockup vs soft lockup?','D','A'],
+    ['How do you analyze a vmcore with crash tool?','C','A'],
+    ['What is RCU stall? How do you detect and fix it?','D','A'],
+    ['How do you debug an OOM kill event?','D','A'],
+    ['How do you use MemorySanitizer for userspace on embedded targets?','C','A'],
+    ['What is AddressSanitizer for userspace? How do you enable it in a Yocto build?','C','A'],
+    ['How do you post-mortem debug a crash in a stripped binary?','D','A'],
+  ]
+},
+{
+  id:'m19', phase:3, num:'19', icon:'🌐', title:'Networking in Embedded Linux',
+  desc:'Network interfaces, SocketCAN, MQTT, lwIP concepts, TSN, ethtool.',
+  qs:[
+    ['How do you configure a static IP on an embedded target?','C','I'],
+    ['How does NetworkManager differ from systemd-networkd for embedded?','T','I'],
+    ['What is ethtool? How do you check link speed and driver info?','C','I'],
+    ['How do you write a socket client in C that connects over TCP?','C','I'],
+    ['What is MQTT? How does it suit embedded IoT devices?','T','I'],
+    ['How do you implement a minimal MQTT publisher in C with mosquitto library?','C','I'],
+    ['What is a VLAN? How do you configure one in Linux?','C','I'],
+    ['What is bonding/teaming? When would you use it in embedded?','T','I'],
+    ['How do you set up a bridge between two network interfaces?','C','I'],
+    ['What is tc (traffic control)? How do you add rate limiting?','C','I'],
+    ['What is TSN (Time-Sensitive Networking)? Why is it important for automotive?','T','A'],
+    ['What is 802.1AS gPTP? How do you set up a PTP clock in Linux?','T','A'],
+    ['How does eBPF/XDP enable kernel-bypass packet processing?','T','A'],
+    ['What is lwIP? How does it run in bare-metal vs Linux mode?','T','A'],
+    ['How do you set up a raw socket to capture all network traffic on a device?','C','A'],
+    ['Debug: network interface comes up but no DHCP lease obtained. Steps?','D','A'],
+    ['What is SO_TIMESTAMPING? How do you measure hardware TX/RX timestamps?','T','A'],
+    ['How do you implement zero-copy packet processing in a Linux driver?','T','A'],
+    ['What is DPDK and when would you consider it for embedded networking?','T','A'],
+    ['How do you configure QoS queues for mixed traffic on Automotive Ethernet?','T','A'],
+    ['What is SOME/IP? How do you use vsomeip on embedded Linux?','T','A'],
+    ['How does DDS (Data Distribution Service) compare to MQTT for robot systems?','T','A'],
+    ['What is the difference between a socket filter (BPF) and XDP?','T','A'],
+    ['How do you configure a MACVLAN vs IPVLAN interface?','T','A'],
+    ['What are network namespaces? How are they used in containers?','T','A'],
+  ]
+},
+{
+  id:'m20', phase:3, num:'20', icon:'🏭', title:'Production & CI/CD Pipeline',
+  desc:'Factory programming, production test, CI for embedded, board farm, LAVA.',
+  qs:[
+    ['What is factory programming? How do you flash a device at manufacturing?','T','I'],
+    ['What is rkdeveloptool? What is its equivalent for i.MX (UUU)?','T','I'],
+    ['How do you automate firmware flashing in a production test fixture?','T','I'],
+    ['What is a board farm? Why is it needed for embedded CI?','T','I'],
+    ['What is LAVA (Linaro Automated Validation Architecture)?','T','I'],
+    ['How do you run a QEMU-based test for an embedded Linux image in CI?','C','I'],
+    ['What is the purpose of oe-selftest in Yocto CI?','T','I'],
+    ['How do you implement a smoke test for a fresh firmware image?','T','I'],
+    ['What is a software bill of materials (SBOM)? How does Yocto generate one?','T','I'],
+    ['How do you enforce code signing in a CI/CD pipeline for embedded?','T','I'],
+    ['How do you implement QEMU user-mode emulation for cross-architecture testing?','C','A'],
+    ['What is buildtest / check-kernel-config in the kernel CI?','T','A'],
+    ['How do you integrate hardware-in-the-loop (HIL) tests into GitHub Actions?','T','A'],
+    ['What is the KernelCI project? How does it catch regressions?','T','A'],
+    ['How do you version-control firmware images and track releases?','T','A'],
+    ['Debug: flashed firmware boots in production but fails QA test. Investigation?','D','A'],
+    ['How do you implement reproducible firmware builds?','T','A'],
+    ['What is swupdate + suricatta for CI-triggered OTA in a device farm?','T','A'],
+    ['How do you implement automated regression testing for BSP changes?','T','A'],
+    ['What is a "golden image" strategy for production bring-up?','T','A'],
+    ['How do you track and report license compliance in a CI pipeline?','T','A'],
+    ['What is the difference between a development kernel and a production kernel config?','T','A'],
+    ['How do you implement signing key management for production firmware?','T','A'],
+    ['What is a hardware bring-up checklist for production readiness?','T','A'],
+    ['How do you design a CI pipeline that runs on both QEMU and real hardware?','T','A'],
+  ]
+},
+];
+
+// ── State ──────────────────────────────────────────────────────────────────
+const ST = {};
+try{ Object.assign(ST, JSON.parse(localStorage.getItem(SKEY)||'{}')); }catch(e){}
+
+function save(){ try{ localStorage.setItem(SKEY, JSON.stringify(ST)); }catch(e){} }
+
+function key(mid, qi){ return `${mid}_${qi}`; }
+function checked(mid, qi){ return !!ST[key(mid,qi)]; }
+
+function toggle(mid, qi){
+  const k = key(mid,qi);
+  ST[k] = !ST[k];
+  save();
+  refreshStats();
+  refreshRow(mid, qi);
+  refreshModuleHead(mid);
+}
+
+// ── Stats ──────────────────────────────────────────────────────────────────
+function modStats(m){
+  let done=0;
+  m.qs.forEach((_,i)=>{ if(checked(m.id,i)) done++; });
+  return { done, total:m.qs.length };
+}
+
+function allStats(){
+  let done=0, total=0, modsDone=0;
+  MODULES.forEach(m=>{
+    const s=modStats(m);
+    done+=s.done; total+=s.total;
+    if(s.done===s.total && s.total>0) modsDone++;
+  });
+  return { done, total, modsDone };
+}
+
+function refreshStats(){
+  const s=allStats();
+  const pct=s.total?Math.round(s.done/s.total*100):0;
+  document.getElementById('done-count').textContent=s.done;
+  document.getElementById('total-count').textContent=s.total;
+  document.getElementById('pct-label').textContent=pct+'%';
+  document.getElementById('mod-done').textContent=s.modsDone;
+  document.getElementById('overall-fill').style.width=pct+'%';
+  // update mod-nav buttons
+  MODULES.forEach(m=>{
+    const btn=document.getElementById('nav-'+m.id);
+    if(!btn) return;
+    const ms=modStats(m);
+    const p=ms.total?Math.round(ms.done/ms.total*100):0;
+    btn.className='mod-btn'+(p===100?' done':p>0?' partial':'');
+  });
+}
+
+function refreshRow(mid, qi){
+  const row = document.getElementById('row-'+mid+'-'+qi);
+  if(!row) return;
+  const c = checked(mid, qi);
+  row.className = c ? 'checked' : '';
+  const cb = row.querySelector('.cb-check');
+  if(cb) cb.style.display = c ? 'block' : 'none';
+}
+
+function refreshModuleHead(mid){
+  const m=MODULES.find(x=>x.id===mid);
+  const s=modStats(m);
+  const pct=s.total?Math.round(s.done/s.total*100):0;
+  const fill=document.getElementById('mfill-'+mid);
+  if(fill) fill.style.width=pct+'%';
+  const cnt=document.getElementById('mcnt-'+mid);
+  if(cnt) cnt.textContent=s.done+'/'+s.total;
+  const badge=document.getElementById('mbadge-'+mid);
+  if(badge){
+    if(pct===0){ badge.className='mod-badge badge-ns'; badge.textContent='Not started'; }
+    else if(pct<100){ badge.className='mod-badge badge-ip'; badge.textContent=pct+'% done'; }
+    else { badge.className='mod-badge badge-done'; badge.textContent='Mastered ✓'; }
+  }
+}
+
+// ── Rendering ─────────────────────────────────────────────────────────────
+let currentPhase=0;
+
+function filterPhase(p){
+  currentPhase=p;
+  document.querySelectorAll('.phase-btn').forEach((b,i)=>{
+    b.className='phase-btn'+(i===p?' active':'');
+  });
+  renderContent();
+}
+
+function renderModNav(){
+  const nav=document.getElementById('mod-nav');
+  const s=allStats();
+  document.getElementById('s-total').textContent=s.total;
+  let h='';
+  MODULES.forEach(m=>{
+    const ms=modStats(m);
+    const p=ms.total?Math.round(ms.done/ms.total*100):0;
+    const cls='mod-btn'+(p===100?' done':p>0?' partial':'');
+    h+=`<button id="nav-${m.id}" class="${cls}" onclick="scrollToModule('${m.id}')">${m.num}</button>`;
+  });
+  nav.innerHTML=h;
+}
+
+function scrollToModule(id){
+  const el=document.getElementById('card-'+id);
+  if(el){ el.scrollIntoView({behavior:'smooth',block:'start'}); openModule(id); }
+}
+
+function openModule(id){
+  const el=document.getElementById('card-'+id);
+  if(el && !el.classList.contains('open')){
+    el.classList.add('open');
+  }
+}
+
+function toggleModule(id){
+  const el=document.getElementById('card-'+id);
+  if(el) el.classList.toggle('open');
+}
+
+function renderContent(){
+  const phases = currentPhase===0 ? [1,2,3] : [currentPhase];
+  const phaseLabels={1:'Phase 01 · Foundation',2:'Phase 02 · Intermediate',3:'Phase 03 · Advanced'};
+  let h='';
+  phases.forEach(ph=>{
+    const mods=MODULES.filter(m=>m.phase===ph);
+    h+=`<div class="phase-header">${phaseLabels[ph]} — ${mods.length} modules</div>`;
+    mods.forEach(m=>{
+      const s=modStats(m);
+      const pct=s.total?Math.round(s.done/s.total*100):0;
+      let badgeCls='mod-badge badge-ns', badgeTxt='Not started';
+      if(pct>0&&pct<100){badgeCls='mod-badge badge-ip';badgeTxt=pct+'% done';}
+      else if(pct===100){badgeCls='mod-badge badge-done';badgeTxt='Mastered ✓';}
+      h+=`<div class="module" id="card-${m.id}">
+        <div class="module-head" onclick="toggleModule('${m.id}')">
+          <div class="module-num">${m.num}</div>
+          <div class="module-icon">${m.icon}</div>
+          <div class="module-info">
+            <div class="module-title">${m.title}</div>
+            <div class="module-desc">${m.desc}</div>
+          </div>
+          <div class="module-right">
+            <div class="mod-count" id="mcnt-${m.id}">${s.done}/${s.total}</div>
+            <div id="mbadge-${m.id}" class="${badgeCls}">${badgeTxt}</div>
+          </div>
+          <div class="module-chevron">▶</div>
+        </div>
+        <div class="mod-bar"><div class="mod-bar-fill" id="mfill-${m.id}" style="width:${pct}%"></div></div>
+        <div class="module-body">
+          <div class="mod-stats">
+            <div class="ms">Done: <span>${s.done}</span></div>
+            <div class="ms">Total: <span>${s.total}</span></div>
+            <div class="ms">Progress: <span>${pct}%</span></div>
+            <div class="mod-prog-bar"><div class="mod-prog-fill" style="width:${pct}%"></div></div>
+          </div>
+          <div class="q-table-wrap">
+            <table>
+              <thead><tr>
+                <th>✓</th><th>#</th><th>Question</th>
+                <th>Type</th><th>Difficulty</th><th>Issue</th>
+              </tr></thead>
+              <tbody>`;
+      m.qs.forEach((q,qi)=>{
+        const c=checked(m.id,qi);
+        const typeMap={'T':'theory','C':'code','D':'debug','S':'design'};
+        const typeCls={'T':'tag-theory','C':'tag-code','D':'tag-debug','S':'tag-design'};
+        const diffMap={'B':'Beginner','I':'Intermediate','A':'Advanced'};
+        const diffCls={'B':'diff-B','I':'diff-I','A':'diff-A'};
+        const num=String(qi+1).padStart(3,'0');
+        const issueNum=qi+1;
+        h+=`<tr id="row-${m.id}-${qi}" class="${c?'checked':''}" onclick="toggle('${m.id}',${qi})">
+          <td><div class="cb"><span class="cb-check" style="display:${c?'block':'none'}">✓</span></div></td>
+          <td class="q-num">${num}</td>
+          <td class="q-text">${q[0]}</td>
+          <td><span class="tag ${typeCls[q[1]]}">${typeMap[q[1]]}</span></td>
+          <td><span class="diff ${diffCls[q[2]]}">${diffMap[q[2]]}</span></td>
+          <td class="issue-cell" onclick="event.stopPropagation()"><input class="issue-input" id="iss-${m.id}-${qi}" type="text" placeholder="#" value="${ST['iss_'+m.id+'_'+qi]||''}" oninput="saveIssue('${m.id}',${qi},this.value)" /><a id="issl-${m.id}-${qi}" class="issue-open ${ST['iss_'+m.id+'_'+qi]?'active':''}" href="${ST['iss_'+m.id+'_'+qi]?'https://github.com/'+GH_REPO+'/issues/'+ST['iss_'+m.id+'_'+qi]:'#'}" target="_blank">open</a></td>
+        </tr>`;
+      });
+      h+=`</tbody></table></div></div></div>`;
+    });
+  });
+  document.getElementById('content').innerHTML=h;
+}
+
+renderModNav();
+renderContent();
+refreshStats();
+
+function saveIssue(mid, qi, val) {
+  const k = 'iss_' + mid + '_' + qi;
+  if (val.trim()) { ST[k] = val.trim(); } else { delete ST[k]; }
+  save();
+  // update link href and class live
+  const link = document.getElementById('issl-' + mid + '-' + qi);
+  if (link) {
+    if (val.trim()) {
+      link.href = 'https://github.com/' + GH_REPO + '/issues/' + val.trim();
+      link.className = 'issue-open active';
+    } else {
+      link.href = '#';
+      link.className = 'issue-open';
+    }
+  }
+}
+
+
+function saveIssue(mid, qi, val) {
+  const ik = 'iss_' + mid + '_' + qi;
+  if (val.trim()) { ST[ik] = val.trim(); } else { delete ST[ik]; }
+  save();
+  const link = document.getElementById('issl-' + mid + '-' + qi);
+  if (link) {
+    if (val.trim()) {
+      link.href = 'https://github.com/' + GH_REPO + '/issues/' + val.trim();
+      link.className = 'issue-open active';
+    } else {
+      link.href = '#';
+      link.className = 'issue-open';
+    }
+  }
+}
+
+</script>
+</body>
+</html>
